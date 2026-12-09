@@ -14,7 +14,7 @@ This example demonstrates how to build a Retrieval-Augmented Generation (RAG) pi
 [MiniMax](https://www.minimaxi.com/) provides an OpenAI-compatible API endpoint, making it easy to integrate with existing OpenAI SDK workflows.
 
 - **Base URL**: `https://api.minimax.io/v1`
-- **Models**: `MiniMax-M3.1-Flash` (default), `MiniMax-M3`
+- **Models**: `MiniMax-M3.1-Flash` (default), `MiniMax-M4`, `MiniMax-M3`
 
 The example uses the API's default adaptive thinking without overriding reasoning effort.
 Explicit model IDs in customized requests are left unchanged.
@@ -29,6 +29,8 @@ Explicit model IDs in customized requests are left unchanged.
 2. Set your MiniMax API key:
    ```bash
    export MINIMAX_API_KEY="your-api-key-here"
+   # Optional: choose the model for the answer-generation step.
+   export MINIMAX_MODEL="MiniMax-M4"
    ```
 
 3. Run the script:

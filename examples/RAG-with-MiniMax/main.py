@@ -111,7 +111,7 @@ def ask_minimax(query: str, context_docs: list[str]) -> str:
     ]
 
     response = client.chat.completions.create(
-        model="MiniMax-M3.1-Flash",
+        model=os.getenv("MINIMAX_MODEL", "MiniMax-M3.1-Flash"),
         messages=messages,
         temperature=0.7,
         max_tokens=1024,
