@@ -100,8 +100,9 @@ class TestMiniMaxRequests(unittest.TestCase):
         )
 
     def test_explicit_m4_uses_the_configured_model(self):
-        with patch.dict(os.environ, {"MINIMAX_MODEL": "MiniMax-M4"}), patch.object(
-            self.example, "OpenAI", side_effect=self.make_client
+        with (
+            patch.dict(os.environ, {"MINIMAX_MODEL": "MiniMax-M4"}),
+            patch.object(self.example, "OpenAI", side_effect=self.make_client),
         ):
             self.example.ask_minimax("Question", ["Context"])
         self.assertEqual(json.loads(self.requests[0].content)["model"], "MiniMax-M4")
